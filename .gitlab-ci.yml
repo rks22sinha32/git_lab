@@ -1,0 +1,63 @@
+<<<<<<< HEAD
+=======
+stages:
+  - init
+  - plan
+  - apply
+
+>>>>>>> cfd82ce17dd632e734e1dcad34b8cb0c2c9759c0
+image:
+  name: hashicorp/terraform:1.6
+  entrypoint: [""]
+
+stages:
+  - init
+  - plan
+  - apply
+
+variables:
+  TF_INPUT: "false"
+  TF_IN_AUTOMATION: "true"
+
+before_script:
+  - terraform --version
+
+init:
+  stage: init
+  script:
+    - terraform init
+<<<<<<< HEAD
+  artifacts:
+    paths:
+      - .terraform
+      - terraform.tfstate
+  rules:
+    - when: always
+
+plan:
+=======
+
+terraform_plan:
+>>>>>>> cfd82ce17dd632e734e1dcad34b8cb0c2c9759c0
+  stage: plan
+  script:
+    - terraform init
+    - terraform plan -out=tfplan
+  artifacts:
+    paths:
+      - tfplan
+<<<<<<< HEAD
+      - terraform.tfstate
+  rules:
+    - when: always
+=======
+    expire_in: 1 hour
+>>>>>>> cfd82ce17dd632e734e1dcad34b8cb0c2c9759c0
+
+apply:
+  stage: apply
+  script:
+    - terraform init
+    - terraform apply -auto-approve tfplan
+  rules:
+    - when: manual
